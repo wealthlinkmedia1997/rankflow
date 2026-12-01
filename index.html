@@ -20,8 +20,21 @@
     <p class="home-eyebrow">For SEO &amp; Marketing Agency Owners</p>
     <h1>How SEO and Marketing Agencies Get Clients Without Ads and Fulfill Every Campaign From One Simple Form</h1>
     <p class="home-sub">Rankflow posts audit videos of local businesses to your social accounts every day so owners reply in your DMs, then builds and runs the entire SEO campaign from one form fill. No employees. One tool instead of twelve. No ad spend required.</p>
-    <!-- VSL slot: put Andre's video inside #vsl later. It stays between the subhead and the survey, so the video pushes the survey down. -->
-    <div id="vsl" class="vsl-slot" hidden></div>
+    <div id="vsl" class="vsl-slot">
+      <div class="vsl-player">
+        <video
+          id="vsl-video"
+          src="assets/videos/vsl.mp4"
+          poster="assets/videos/vsl-poster.jpg"
+          autoplay
+          muted
+          playsinline
+          controls
+          preload="metadata"
+        ></video>
+        <button type="button" class="vsl-unmute" id="vsl-unmute" aria-label="Tap to unmute">Tap to unmute</button>
+      </div>
+    </div>
     <p class="home-note">See if your agency qualifies</p>
     <div class="form-shell">
 
@@ -186,5 +199,27 @@
 
 <script src="js/config.js"></script>
 <script src="js/app.js"></script>
+<script>
+(function () {
+  var video = document.getElementById('vsl-video');
+  var btn = document.getElementById('vsl-unmute');
+  if (!video || !btn) return;
+  function hideBtn() { btn.hidden = true; }
+  function showBtn() { btn.hidden = false; }
+  function unmute() {
+    video.muted = false;
+    hideBtn();
+    var play = video.play();
+    if (play && play.catch) play.catch(function () {});
+  }
+  btn.addEventListener('click', unmute);
+  video.addEventListener('volumechange', function () {
+    if (!video.muted && video.volume > 0) hideBtn();
+    else showBtn();
+  });
+  var play = video.play();
+  if (play && play.catch) play.catch(function () {});
+})();
+</script>
 </body>
 </html>
