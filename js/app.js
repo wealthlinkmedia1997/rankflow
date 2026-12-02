@@ -283,7 +283,6 @@
         if (key.indexOf("utm_") === 0 && !Object.prototype.hasOwnProperty.call(payload, key)) payload[key] = value;
       });
 
-      if (window.fbq) try { fbq("track", "Lead"); } catch (x) {}
       if (window.gtag) try { gtag("event", "generate_lead"); } catch (x) {}
       if (window.ttq) try { ttq.track("SubmitForm"); } catch (x) {}
 
