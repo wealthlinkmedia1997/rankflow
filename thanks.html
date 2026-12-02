@@ -19,8 +19,21 @@
     <p class="home-sub">Andre's team is calling you within 5 minutes <strong class="thanks-mark">from a 725 number</strong>. Keep your phone close and answer it, this call is where you find out exactly how Rankflow gets you clients and fulfills your campaigns.</p>
 
     <h2>While You Wait, Watch This</h2>
-    <!-- TODO: No RankFlow VSL is embedded in index.html or main.html. Drop the video source inside #vsl. -->
-    <div id="vsl" class="thanks-vsl" role="img" aria-label="2-minute RankFlow video placeholder">2-minute RankFlow video</div>
+    <div id="vsl" class="vsl-slot">
+      <div class="vsl-player">
+        <video
+          id="vsl-video"
+          src="assets/videos/vsl.mp4"
+          poster="assets/videos/vsl-poster.jpg"
+          autoplay
+          muted
+          playsinline
+          controls
+          preload="metadata"
+        ></video>
+        <button type="button" class="vsl-unmute" id="vsl-unmute" aria-label="Tap to unmute">Tap to unmute</button>
+      </div>
+    </div>
 
     <h2>What We'll Cover On Your Call</h2>
     <p class="home-sub">First, we'll look at where your agency is right now, how many clients, what's getting them, and what's slowing you down. Then we'll show you Rankflow live, the audit videos that land owners in your DMs, and the one-form fulfillment that builds the whole campaign. And if it's a fit, we'll get you set up on the spot. The call takes about 15 minutes.</p>
@@ -76,5 +89,27 @@
 
 <script src="js/config.js"></script>
 <script src="js/app.js"></script>
+<script>
+(function () {
+  var video = document.getElementById('vsl-video');
+  var btn = document.getElementById('vsl-unmute');
+  if (!video || !btn) return;
+  function hideBtn() { btn.hidden = true; }
+  function showBtn() { btn.hidden = false; }
+  function unmute() {
+    video.muted = false;
+    hideBtn();
+    var play = video.play();
+    if (play && play.catch) play.catch(function () {});
+  }
+  btn.addEventListener('click', unmute);
+  video.addEventListener('volumechange', function () {
+    if (!video.muted && video.volume > 0) hideBtn();
+    else showBtn();
+  });
+  var play = video.play();
+  if (play && play.catch) play.catch(function () {});
+})();
+</script>
 </body>
 </html>

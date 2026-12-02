@@ -11,7 +11,7 @@ window.SITE_CONFIG = {
   RANKFLOW_WEBHOOK_URL: "https://services.leadconnectorhq.com/hooks/oJyfQVqrbosEEz3hI106/webhook-trigger/qEIZ1gKmNEDwgHzAPoNe",
   LEAD_WEBHOOK_URL: "",
   LEAD_SOURCE: "rankflow-optin",
-  NEXT_PAGE: "main.html",              // where the survey sends people after submit
+  NEXT_PAGE: "thanks.html",              // where the survey sends people after submit
 
   /* ---- Secondary page buttons ------------------------------- */
   RANKFLOW_URL: "https://app.rankflowseo.ai/",  // "Get RankFlow Access" – opens in a new tab
