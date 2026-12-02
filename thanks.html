@@ -4,23 +4,39 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>You're In. Your Phone's About to Ring. | RankFlow</title>
-<meta name="description" content="Andre's team is calling you within 5 minutes from a 725 number. Keep your phone close and answer it, this call is where you find out exactly how Rankflow gets you clients and fulfills your campaigns.">
+<title>You're in the queue | RankFlow</title>
+<meta name="description" content="Andre is calling you within 5 minutes. Watch the breakdown while you wait.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1465251981783633');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1465251981783633&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 </head>
 <body class="p-home">
 
 <main class="wrap">
   <section class="home-hero">
-    <h1>You're In. Your Phone's About to Ring.</h1>
-    <p class="home-sub">Andre's team is calling you within 5 minutes <strong class="thanks-mark">from a 725 number</strong>. Keep your phone close and answer it, this call is where you find out exactly how Rankflow gets you clients and fulfills your campaigns.</p>
+    <h1 id="thanks-headline">You're in the queue.</h1>
+    <p class="home-sub">Andre is calling you from this number within 5 minutes. Keep your phone close. While you wait, watch the breakdown below so the call is 10x more valuable.</p>
 
-    <h2>While You Wait, Watch This</h2>
     <div id="vsl" class="vsl-slot">
-      <div class="vsl-player">
+      <div id="thanks-video-local" class="vsl-player" hidden>
         <video
           id="vsl-video"
           src="assets/videos/vsl.mp4"
@@ -33,44 +49,22 @@
         ></video>
         <button type="button" class="vsl-unmute" id="vsl-unmute" aria-label="Tap to unmute">Tap to unmute</button>
       </div>
+      <div id="thanks-video-yt" class="vsl-player">
+        <iframe
+          title="RankFlow breakdown"
+          src="https://www.youtube.com/embed/-xHxQ49Fp7s"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+        ></iframe>
+      </div>
     </div>
 
-    <h2>What We'll Cover On Your Call</h2>
-    <p class="home-sub">First, we'll look at where your agency is right now, how many clients, what's getting them, and what's slowing you down. Then we'll show you Rankflow live, the audit videos that land owners in your DMs, and the one-form fulfillment that builds the whole campaign. And if it's a fit, we'll get you set up on the spot. The call takes about 15 minutes.</p>
-
-    <section class="results-grid thanks-proof" aria-label="Client results">
-      <div class="results-col">
-        <figure>
-          <picture>
-            <source srcset="assets/results/kaden.webp" type="image/webp">
-            <img class="zoomable" src="assets/results/kaden.jpg" alt="Kaden – client result" width="900" height="1357" loading="lazy">
-          </picture>
-        </figure>
-        <figure>
-          <picture>
-            <source srcset="assets/results/melissa.webp" type="image/webp">
-            <img class="zoomable" src="assets/results/melissa.jpg" alt="Melissa – client result" width="900" height="1089" loading="lazy">
-          </picture>
-        </figure>
-        <figure>
-          <picture>
-            <source srcset="assets/results/bilal.webp" type="image/webp">
-            <img class="zoomable" src="assets/results/bilal.jpg" alt="Bilal – client result" width="900" height="859" loading="lazy">
-          </picture>
-        </figure>
-      </div>
-    </section>
-
-    <h2>Your Free Access Is Ready Now</h2>
-    <p class="home-sub">You don't have to wait for the call to get started. Jump into the free community right now, the sales scripts, the client-getting playbooks, and the live calls are all in there. Show up to the next one and bring your questions.</p>
-    <!-- TODO: No free Skool community URL is set in this repo or in wealthlinkmedia1997/skool. Replace href when the URL is known. -->
-    <a class="btn home-cta" href="https://www.skool.com/agency-set-up-2309" target="_blank" rel="noopener">Enter the Free Community</a>
+    <p class="home-note">Miss the call? Text us back at the number that calls you and we'll rebook you on the spot.</p>
   </section>
 </main>
 
 <footer class="site-footer">
   <div class="footer-inner">
-    <p class="thanks-precall">One thing before we call you: think about your answer to this question, how many clients do you want to add in the next 90 days? Andre will ask you.</p>
     <div class="footer-bottom">
       <span class="footer-copy">RankFlow © <span class="js-year">2026</span>. All Rights Reserved</span>
       <nav class="footer-links" aria-label="Footer">
@@ -82,34 +76,7 @@
   </div>
 </footer>
 
-<div class="modal img-modal" id="img-modal" role="dialog" aria-modal="true" aria-label="Result image">
-  <button type="button" class="modal-x" data-close-img aria-label="Close image">&times;</button>
-  <div class="img-scroll"><img alt=""></div>
-</div>
-
 <script src="js/config.js"></script>
 <script src="js/app.js"></script>
-<script>
-(function () {
-  var video = document.getElementById('vsl-video');
-  var btn = document.getElementById('vsl-unmute');
-  if (!video || !btn) return;
-  function hideBtn() { btn.hidden = true; }
-  function showBtn() { btn.hidden = false; }
-  function unmute() {
-    video.muted = false;
-    hideBtn();
-    var play = video.play();
-    if (play && play.catch) play.catch(function () {});
-  }
-  btn.addEventListener('click', unmute);
-  video.addEventListener('volumechange', function () {
-    if (!video.muted && video.volume > 0) hideBtn();
-    else showBtn();
-  });
-  var play = video.play();
-  if (play && play.catch) play.catch(function () {});
-})();
-</script>
 </body>
 </html>

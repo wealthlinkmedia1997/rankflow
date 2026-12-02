@@ -30,7 +30,7 @@ src="https://www.facebook.com/tr?id=1465251981783633&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel Code -->
 </head>
-<body class="p-home">
+<body class="p-home" data-source-page="main">
 
 <main class="wrap">
   <section class="home-hero">
@@ -63,25 +63,12 @@ src="https://www.facebook.com/tr?id=1465251981783633&ev=PageView&noscript=1"
         <div class="field-inner">
           <fieldset class="choice-list">
             <legend>Which best describes your agency?</legend>
+            <label class="choice"><input type="radio" name="agency_type" value="Web design agency adding SEO services"> Web design agency adding SEO services</label>
             <label class="choice"><input type="radio" name="agency_type" value="SEO agency"> SEO agency</label>
             <label class="choice"><input type="radio" name="agency_type" value="Marketing or advertising agency"> Marketing or advertising agency</label>
-            <label class="choice"><input type="radio" name="agency_type" value="Web design agency adding SEO services"> Web design agency adding SEO services</label>
             <label class="choice"><input type="radio" name="agency_type" value="I'm just getting started"> I'm just getting started</label>
           </fieldset>
           <p class="field-error">Choose the option that fits your agency.</p>
-        </div>
-      </div>
-
-      <div class="field is-hidden" data-step="bottleneck">
-        <div class="field-inner">
-          <fieldset class="choice-list">
-            <legend>What's your biggest bottleneck right now?</legend>
-            <label class="choice"><input type="radio" name="bottleneck" value="Getting new clients"> Getting new clients</label>
-            <label class="choice"><input type="radio" name="bottleneck" value="Fulfilling the SEO work for clients I have"> Fulfilling the SEO work for clients I have</label>
-            <label class="choice"><input type="radio" name="bottleneck" value="Clients churning too early"> Clients churning too early</label>
-            <label class="choice"><input type="radio" name="bottleneck" value="Both getting clients and fulfillment"> Both getting clients and fulfillment</label>
-          </fieldset>
-          <p class="field-error">Choose your biggest bottleneck.</p>
         </div>
       </div>
 
@@ -99,29 +86,41 @@ src="https://www.facebook.com/tr?id=1465251981783633&ev=PageView&noscript=1"
         </div>
       </div>
 
+      <div class="field is-hidden" data-step="charge">
+        <div class="field-inner">
+          <fieldset class="choice-list">
+            <legend>What do you currently charge clients per month?</legend>
+            <label class="choice"><input type="radio" name="current_charge" value="Under $300/mo"> Under $300/mo</label>
+            <label class="choice"><input type="radio" name="current_charge" value="$300 to $500/mo"> $300 to $500/mo</label>
+            <label class="choice"><input type="radio" name="current_charge" value="$500 to $1,000/mo"> $500 to $1,000/mo</label>
+            <label class="choice"><input type="radio" name="current_charge" value="$1,000+/mo"> $1,000+/mo</label>
+          </fieldset>
+          <p class="field-error">Choose what you charge clients per month.</p>
+        </div>
+      </div>
+
       <div class="field is-hidden" data-step="revenue">
         <div class="field-inner">
           <fieldset class="choice-list">
             <legend>Where are you at monthly right now, and where do you want to be?</legend>
-            <label class="select-label" for="current-revenue">Current monthly revenue</label>
+            <label class="select-label" for="current-revenue">CURRENT MONTHLY REVENUE</label>
             <select id="current-revenue" name="current_revenue">
               <option value="">Select current revenue</option>
-              <option>Under $5K</option>
-              <option>$5K-$10K</option>
-              <option>$10K-$25K</option>
-              <option>$25K-$50K</option>
-              <option>$50K-$100K</option>
-              <option>$100K+</option>
+              <option>Under $1K/mo</option>
+              <option>$1K-$5K/mo</option>
+              <option>$5K-$10K/mo</option>
+              <option>$10K-$25K/mo</option>
+              <option>$25K-$50K/mo</option>
+              <option>$50K+/mo</option>
             </select>
-            <label class="select-label" for="target-revenue">Target monthly revenue</label>
+            <label class="select-label" for="target-revenue">TARGET MONTHLY REVENUE</label>
             <select id="target-revenue" name="target_revenue">
               <option value="">Select target revenue</option>
-              <option>Under $5K</option>
-              <option>$5K-$10K</option>
-              <option>$10K-$25K</option>
-              <option>$25K-$50K</option>
-              <option>$50K-$100K</option>
-              <option>$100K+</option>
+              <option>Under $5K/mo</option>
+              <option>$5K-$10K/mo</option>
+              <option>$10K-$25K/mo</option>
+              <option>$25K-$50K/mo</option>
+              <option>$50K+/mo</option>
             </select>
           </fieldset>
           <p class="field-error">Choose both your current and target monthly revenue.</p>
@@ -131,12 +130,15 @@ src="https://www.facebook.com/tr?id=1465251981783633&ev=PageView&noscript=1"
 
       <div class="field is-hidden" data-step="contact">
         <div class="field-inner">
-          <label for="first-name">First name</label>
-          <input type="text" id="first-name" name="first_name" autocomplete="given-name" maxlength="80">
-          <label for="company-name">Company name</label>
-          <input type="text" id="company-name" name="company_name" autocomplete="organization" maxlength="120">
-          <label for="phone">Phone number</label>
-          <input type="tel" id="phone" name="phone" placeholder="(555) 123-4567" autocomplete="tel" inputmode="tel">
+          <fieldset class="choice-list">
+            <legend>See if your agency qualifies</legend>
+            <label for="first-name">FIRST NAME</label>
+            <input type="text" id="first-name" name="first_name" autocomplete="given-name" maxlength="80">
+            <label for="company-name">COMPANY NAME</label>
+            <input type="text" id="company-name" name="company_name" autocomplete="organization" maxlength="120">
+            <label for="phone">PHONE NUMBER</label>
+            <input type="tel" id="phone" name="phone" placeholder="(555) 123-4567" autocomplete="tel" inputmode="tel">
+          </fieldset>
           <p class="field-error" id="contact-error">Enter your first name, company name, and a 10-digit phone number.</p>
           <button type="submit" class="cta" id="lf-submit">Call Me Within 5 Minutes</button>
           <p class="fine-print">Free community access. We call within 5 minutes.</p>

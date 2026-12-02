@@ -110,10 +110,89 @@
   /* ---------- Opt-in survey (inline, one question at a time) ---------- */
   var form = $("#lead-form");
   if (form) {
-    var STEPS = ["agency", "bottleneck", "clients", "revenue", "contact"];
-    var RADIO = { agency: "agency_type", bottleneck: "bottleneck", clients: "client_count" };
+    var STEPS = ["agency", "clients", "charge", "revenue", "contact"];
+    var RADIO = { agency: "agency_type", clients: "client_count", charge: "current_charge" };
+    var DQ_TARGET = "Under $5K/mo";
+    var NOT_FIT_PAGE = "not-a-fit.html";
     var index = 0;
     var submitted = false;
+
+    function sourcePage() {
+      var b = document.body;
+      return (b && b.getAttribute("data-source-page")) || "main";
+    }
+    function surveyAnswers() {
+      return {
+        agency_type: fieldValue("agency_type"),
+        client_count: fieldValue("client_count"),
+        current_charge: fieldValue("current_charge"),
+        current_revenue: fieldValue("current_revenue"),
+        target_revenue: fieldValue("target_revenue")
+      };
+    }
+    function buildTags(answers, src, outcome) {
+      var tags = [
+        answers.agency_type,
+        answers.client_count,
+        answers.current_charge,
+        answers.current_revenue,
+        answers.target_revenue,
+        "rankflow_form",
+        src
+      ];
+      if (outcome === "dq") tags.push("dq_target_revenue");
+      return { tags: tags, tags_string: tags.join(",") };
+    }
+    function utmFields() {
+      var q = new URLSearchParams(window.location.search);
+      var utm = {
+        utm_source: q.get("utm_source") || "",
+        utm_medium: q.get("utm_medium") || "",
+        utm_campaign: q.get("utm_campaign") || "",
+        utm_term: q.get("utm_term") || "",
+        utm_content: q.get("utm_content") || ""
+      };
+      q.forEach(function (value, key) {
+        if (key.indexOf("utm_") === 0 && !Object.prototype.hasOwnProperty.call(utm, key)) utm[key] = value;
+      });
+      return utm;
+    }
+    function buildPayload(answers, contact, outcome) {
+      var src = sourcePage();
+      var tagObj = buildTags(answers, src, outcome);
+      var payload = {
+        first_name: contact.first_name || "",
+        company_name: contact.company_name || "",
+        phone: contact.phone || "",
+        agency_type: answers.agency_type,
+        client_count: answers.client_count,
+        current_charge: answers.current_charge,
+        current_revenue: answers.current_revenue,
+        target_revenue: answers.target_revenue,
+        source_page: src,
+        outcome: outcome,
+        tags: tagObj.tags,
+        tags_string: tagObj.tags_string,
+        pageUrl: window.location.href
+      };
+      Object.assign(payload, utmFields());
+      return payload;
+    }
+    function postPayload(payload, thenGo) {
+      var webhook = C.RANKFLOW_WEBHOOK_URL || C.LEAD_WEBHOOK_URL || "";
+      var posted = Promise.resolve();
+      if (webhook) {
+        try {
+          posted = fetch(webhook, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+            keepalive: true
+          }).catch(function () {});
+        } catch (x) { posted = Promise.resolve(); }
+      }
+      Promise.race([posted, new Promise(function (r) { setTimeout(r, 1200); })]).then(thenGo, thenGo);
+    }
 
     function digitsOnly(v) { return String(v || "").replace(/\D/g, ""); }
     function fieldValue(name) {
@@ -209,13 +288,22 @@
     var next = form.querySelector(".form-next");
     if (next) {
       next.addEventListener("click", function () {
-        if (STEPS[index] !== "revenue") return;
+        if (submitted || STEPS[index] !== "revenue") return;
         var revenue = form.querySelector('[data-step="revenue"]');
         if (!stepComplete("revenue")) {
           if (revenue) revenue.classList.add("has-error");
           return;
         }
         if (revenue) revenue.classList.remove("has-error");
+        if (fieldValue("target_revenue") === DQ_TARGET) {
+          submitted = true;
+          var answers = surveyAnswers();
+          var payload = buildPayload(answers, {}, "dq");
+          postPayload(payload, function () {
+            window.location.href = NOT_FIT_PAGE;
+          });
+          return;
+        }
         advance();
       });
     }
@@ -261,47 +349,68 @@
       var btn = $("#lf-submit");
       if (btn) { btn.disabled = true; btn.textContent = "Sending…"; }
 
-      var q = new URLSearchParams(window.location.search);
-      var payload = {
-        agency_type: fieldValue("agency_type"),
-        bottleneck: fieldValue("bottleneck"),
-        client_count: fieldValue("client_count"),
-        current_revenue: fieldValue("current_revenue"),
-        target_revenue: fieldValue("target_revenue"),
-        first_name: fieldValue("first_name"),
+      var answers = surveyAnswers();
+      var firstName = fieldValue("first_name");
+      var payload = buildPayload(answers, {
+        first_name: firstName,
         company_name: fieldValue("company_name"),
-        phone: phone,
-        source: "rankflow-optin",
-        pageUrl: window.location.href,
-        utm_source: q.get("utm_source") || "",
-        utm_medium: q.get("utm_medium") || "",
-        utm_campaign: q.get("utm_campaign") || "",
-        utm_term: q.get("utm_term") || "",
-        utm_content: q.get("utm_content") || ""
-      };
-      q.forEach(function (value, key) {
-        if (key.indexOf("utm_") === 0 && !Object.prototype.hasOwnProperty.call(payload, key)) payload[key] = value;
-      });
+        phone: phone
+      }, "qualified");
+
+      try {
+        sessionStorage.setItem("rankflow_first_name", firstName);
+        sessionStorage.setItem("rankflow_source_page", sourcePage());
+      } catch (x) {}
 
       if (window.gtag) try { gtag("event", "generate_lead"); } catch (x) {}
       if (window.ttq) try { ttq.track("SubmitForm"); } catch (x) {}
 
-      var go = function () { window.location.href = C.NEXT_PAGE || "main.html"; };
-      var webhook = C.RANKFLOW_WEBHOOK_URL || C.LEAD_WEBHOOK_URL || "";
-      var posted = Promise.resolve();
-      if (webhook) {
-        try {
-          posted = fetch(webhook, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload),
-            keepalive: true
-          }).catch(function () {});
-        } catch (x) { posted = Promise.resolve(); }
-      }
-      Promise.race([posted, new Promise(function (r) { setTimeout(r, 1200); })]).then(go, go);
+      var nextBase = C.NEXT_PAGE || "thanks.html";
+      postPayload(payload, function () {
+        var sep = nextBase.indexOf("?") >= 0 ? "&" : "?";
+        window.location.href = nextBase + sep + "first_name=" + encodeURIComponent(firstName);
+      });
     });
 
     render();
+  }
+
+  /* ---------- Thank-you page: headline + video variant ---------- */
+  var thanksHeadline = $("#thanks-headline");
+  if (thanksHeadline) {
+    var qThanks = new URLSearchParams(window.location.search);
+    var leadName = (qThanks.get("first_name") || "").trim();
+    if (!leadName) {
+      try { leadName = (sessionStorage.getItem("rankflow_first_name") || "").trim(); } catch (x) {}
+    }
+    thanksHeadline.textContent = leadName
+      ? "You're in the queue, " + leadName + "."
+      : "You're in the queue.";
+  }
+  var thanksLocal = $("#thanks-video-local");
+  var thanksYt = $("#thanks-video-yt");
+  if (thanksLocal || thanksYt) {
+    var fromGhl = false;
+    try { fromGhl = sessionStorage.getItem("rankflow_source_page") === "ghl_variant"; } catch (y) {}
+    if (thanksLocal) thanksLocal.hidden = !fromGhl;
+    if (thanksYt) thanksYt.hidden = fromGhl;
+    if (fromGhl && thanksLocal) {
+      var vslV = $("#vsl-video", thanksLocal);
+      var vslB = $("#vsl-unmute", thanksLocal);
+      if (vslV && vslB) {
+        vslB.addEventListener("click", function () {
+          vslV.muted = false;
+          vslB.hidden = true;
+          var p = vslV.play();
+          if (p && p.catch) p.catch(function () {});
+        });
+        vslV.addEventListener("volumechange", function () {
+          if (!vslV.muted && vslV.volume > 0) vslB.hidden = true;
+          else vslB.hidden = false;
+        });
+        var p0 = vslV.play();
+        if (p0 && p0.catch) p0.catch(function () {});
+      }
+    }
   }
 })();
