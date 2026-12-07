@@ -39,17 +39,12 @@ src="https://www.facebook.com/tr?id=1465251981783633&ev=PageView&noscript=1"
     <p class="home-sub">Rankflow posts audit videos of local businesses to your social accounts every day so owners reply in your DMs, then builds and runs the entire SEO campaign from one form fill. No employees. One tool instead of twelve. No ad spend required.</p>
     <div id="vsl" class="vsl-slot">
       <div class="vsl-player">
-        <video
-          id="vsl-video"
-          src="assets/videos/vsl-v2.mp4"
-          poster="assets/videos/vsl-v2-poster.jpg"
-          autoplay
-          muted
-          playsinline
-          controls
-          preload="metadata"
-        ></video>
-        <button type="button" class="vsl-unmute" id="vsl-unmute" aria-label="Tap to unmute">Tap to unmute</button>
+        <iframe
+          title="RankFlow VSL"
+          src="https://www.youtube.com/embed/qTECKRYZx7M?rel=0&playsinline=1"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+        ></iframe>
       </div>
     </div>
     <p class="home-note">See if your agency qualifies</p>
@@ -218,27 +213,5 @@ src="https://www.facebook.com/tr?id=1465251981783633&ev=PageView&noscript=1"
 
 <script src="js/config.js"></script>
 <script src="js/app.js"></script>
-<script>
-(function () {
-  var video = document.getElementById('vsl-video');
-  var btn = document.getElementById('vsl-unmute');
-  if (!video || !btn) return;
-  function hideBtn() { btn.hidden = true; }
-  function showBtn() { btn.hidden = false; }
-  function unmute() {
-    video.muted = false;
-    hideBtn();
-    var play = video.play();
-    if (play && play.catch) play.catch(function () {});
-  }
-  btn.addEventListener('click', unmute);
-  video.addEventListener('volumechange', function () {
-    if (!video.muted && video.volume > 0) hideBtn();
-    else showBtn();
-  });
-  var play = video.play();
-  if (play && play.catch) play.catch(function () {});
-})();
-</script>
 </body>
 </html>
